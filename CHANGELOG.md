@@ -1,4 +1,6 @@
 ## Unreleased
+- Added NestJS 12 to the `@nestjs/common` and `@nestjs/core` peer dependency ranges ([Issue 74](https://github.com/nvxdm/nestjs-form-data/issues/74))
+- Dev: tests run on NestJS 12 and Vitest (NestJS 12 ships ES modules, which Jest can't load without extra setup); TypeScript bumped to 5.9 for the NestJS 12 type definitions; `.nvmrc` bumped to 20.19.0, the minimum Vite 8 supports
 - Merged PR [Bump class-validator to the latest version](https://github.com/nvxdm/nestjs-form-data/pull/72) — added `class-validator` `^0.15.1` to peer dependencies (`0.15.0` was never published to npm) and bumped the dev dependency
 
 ## v11.0.1
