@@ -23,6 +23,7 @@
   "exclude": [
     "test",
     "node_modules",
-    "dist"
+    "dist",
+    "vitest.config.mts"
   ]
 }
