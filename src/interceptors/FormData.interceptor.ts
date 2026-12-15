@@ -4,6 +4,7 @@ import {
   Inject,
   Injectable,
   NestInterceptor,
+  Optional,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { FORM_DATA_REQUEST_METADATA_KEY } from '../decorators/form-data';
@@ -12,6 +13,7 @@ import { FormReader } from '../classes/FormReader';
 import { catchError, from, mergeMap, Observable, of, tap, throwError } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { GLOBAL_CONFIG_INJECT_TOKEN } from '../config/global-config-inject-token.config';
+import { MODULE_INJECT_TOKEN } from '../config/module-inject-token.config';
 import { checkConfig } from '../helpers/check-config';
 import { is } from 'type-is';
 
@@ -20,8 +22,11 @@ export class FormDataInterceptor implements NestInterceptor {
   reflector: Reflector = new Reflector();
 
   constructor(
+    @Inject(MODULE_INJECT_TOKEN)
+    _moduleImported: unknown,
+    @Optional()
     @Inject(GLOBAL_CONFIG_INJECT_TOKEN)
-    private globalConfig: FormDataInterceptorConfig,
+    private globalConfig?: FormDataInterceptorConfig,
   ) {}
 
   async intercept(

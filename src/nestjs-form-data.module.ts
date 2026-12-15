@@ -2,20 +2,24 @@ import { DynamicModule, Module, Provider } from '@nestjs/common';
 import { FormDataInterceptor } from './interceptors/FormData.interceptor';
 import { FormDataInterceptorConfig, NestjsFormDataAsyncOptions, NestjsFormDataConfigFactory } from './interfaces';
 import { GLOBAL_CONFIG_INJECT_TOKEN } from './config/global-config-inject-token.config';
-import { DEFAULT_CONFIG } from './config/default.config';
+import { MODULE_INJECT_TOKEN } from './config/module-inject-token.config';
 import { checkConfig } from './helpers/check-config';
 
+// The plain module doesn't provide a default configuration: on NestJS 12 an
+// exported default would be found before the configuration from config(),
+// configAsync() or a global import. The interceptor falls back to the defaults
+// when no configuration is reachable.
 @Module({
   providers: [
     FormDataInterceptor,
     {
-      provide: GLOBAL_CONFIG_INJECT_TOKEN,
-      useValue: DEFAULT_CONFIG,
+      provide: MODULE_INJECT_TOKEN,
+      useValue: true,
     },
   ],
   exports: [
     FormDataInterceptor,
-    GLOBAL_CONFIG_INJECT_TOKEN,
+    MODULE_INJECT_TOKEN,
   ],
 })
 export class NestjsFormDataModule {
@@ -30,6 +34,7 @@ export class NestjsFormDataModule {
           useValue: checkConfig(config),
         },
       ],
+      exports: [GLOBAL_CONFIG_INJECT_TOKEN],
     };
   }
 
@@ -39,6 +44,7 @@ export class NestjsFormDataModule {
       module: NestjsFormDataModule,
       imports: options.imports || [],
       providers: this.createAsyncProviders(options),
+      exports: [GLOBAL_CONFIG_INJECT_TOKEN],
     };
   }
 
